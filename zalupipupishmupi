@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Хроники Апокалипсиса - Последние новости выживших</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background: #2a2a2a;
+            min-height: 100vh;
+            padding: 20px;
+            background-image: 
+                radial-gradient(ellipse at center, rgba(100,100,100,0.1) 0%, transparent 70%);
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Сирена */
+        .alert-banner {
+            background: #4a4a4a;
+            color: #ff4444;
+            padding: 15px 20px;
+            border-radius: 5px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            animation: pulse 2s infinite;
+            border: 2px solid #555;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .alert-text {
+            font-size: 1.1em;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .alert-date {
+            background: #1a1a1a;
+            color: #ccc;
+            padding: 5px 15px;
+            border-radius: 3px;
+            font-size: 0.9em;
+            border: 1px solid #555;
+        }
+
+        /* Заголовок */
+        .main-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 40px 20px;
+            background: #3a3a3a;
+            border: 2px solid #555;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at center, rgba(150,150,150,0.15) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
+        }
+
+        .main-header h1 {
+            font-size: 2.8em;
+            color: #ff4444;
+            text-shadow: 0 0 15px rgba(255,68,68,0.5);
+            letter-spacing: 5px;
+            position: relative;
+            z-index: 1;
+            text-transform: uppercase;
+        }
+
+        .main-header .subtitle {
+            color: #aaa;
+            font-size: 1em;
+            position: relative;
+            z-index: 1;
+            letter-spacing: 3px;
+            margin-top: 10px;
+        }
+
+        /* Разделитель */
+        .divider {
+            height: 3px;
+            background: #555;
+            margin: 30px 0;
+            border-radius: 50%;
+        }
+
+        /* Статья */
+        .news-article {
+            background: #3a3a3a;
+            border: 2px solid #555;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .news-article::after {
+            content: 'СОВЕРШЕННО СЕКРЕТНО';
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: #ff4444;
+            font-size: 0.65em;
+            letter-spacing: 3px;
+            opacity: 0.6;
+            border: 1px solid #ff4444;
+            padding: 3px 8px;
+            transform: rotate(5deg);
+        }
+
+        .article-header {
+            border-bottom: 1px solid #555;
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        .breaking-tag {
+            display: inline-block;
+            background: #ff4444;
+            color: #1a1a1a;
+            padding: 5px 15px;
+            font-weight: bold;
+            font-size: 0.8em;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { background: #ff4444; }
+            50% { background: #aa0000; }
+        }
+
+        .article-date-full {
+            color: #ff8844;
+            font-size: 1em;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .article-title {
+            font-size: 1.8em;
+            color: #ff4444;
+            text-shadow: 0 0 8px rgba(255,68,68,0.3);
+            line-height: 1.3;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .article-subtitle {
+            color: #bb7744;
+            font-style: italic;
+            font-size: 1.1em;
+            border-left: 3px solid #ff4444;
+            padding-left: 15px;
+            margin-top: 10px;
+        }
+
+        .article-content {
+            color: #ccc;
+            line-height: 1.9;
+            font-size: 1.05em;
+        }
+
+        .article-content p {
+            margin-bottom: 20px;
+            text-indent: 30px;
+        }
+
+        .highlight {
+            color: #ff4444;
+            font-weight: bold;
+        }
+
+        .highlight-orange {
+            color: #ff8844;
+            font-weight: bold;
+        }
+
+        .danger-zone {
+            background: rgba(255,68,68,0.05);
+            border: 1px dashed #ff4444;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 5px;
+            color: #ff6666;
+            font-size: 0.95em;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        /* Карточки героев */
+        .heroes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .hero-card {
+            background: #333;
+            border: 2px solid #555;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .hero-card:hover {
+            border-color: #ff4444;
+            box-shadow: 0 0 20px rgba(255,68,68,0.2);
+            transform: translateY(-5px);
+        }
+
+        .hero-name {
+            color: #ff4444;
+            font-size: 1.2em;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .hero-company {
+            color: #ff8844;
+            font-size: 0.8em;
+            margin-top: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-desc {
+            color: #aaa;
+            font-size: 0.85em;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        /* Таймлайн */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+            margin: 30px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #555;
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .timeline-content {
+            width: 45%;
+            background: #333;
+            border: 1px solid #555;
+            padding: 15px;
+            border-radius: 5px;
+            color: #ddd;
+            font-size: 0.9em;
+        }
+
+        .timeline-content.left {
+            text-align: right;
+            margin-right: auto;
+        }
+
+        .timeline-content.right {
+            margin-left: auto;
+        }
+
+        .timeline-dot {
+            width: 12px;
+            height: 12px;
+            background: #ff4444;
+            border-radius: 50%;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px rgba(255,68,68,0.5);
+        }
+
+        /* Футер */
+        .footer-note {
+            text-align: center;
+            color: #777;
+            padding: 20px;
+            border-top: 1px solid #555;
+            margin-top: 30px;
+            font-size: 0.8em;
+            letter-spacing: 2px;
+        }
+
+        /* Счётчик */
+        .casualty-counter {
+            text-align: center;
+            padding: 20px;
+            background: #1a1a1a;
+            border: 2px solid #555;
+            border-radius: 8px;
+            margin: 20px 0;
+            color: #ff4444;
+            font-size: 1.5em;
+            letter-spacing: 3px;
+        }
+
+        .counter-label {
+            color: #888;
+            font-size: 0.7em;
+            letter-spacing: 2px;
+        }
+
+        /* Новость 2 */
+        .article-card {
+            background: #3a3a3a;
+            border: 2px solid #555;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+
+        .article-card:hover {
+            border-color: #ff8844;
+            box-shadow: 0 0 30px rgba(255,136,68,0.2);
+        }
+
+        .article-card .article-header {
+            border-bottom: 1px solid #555;
+        }
+
+        .article-card h2 {
+            color: #ff8844;
+            font-size: 1.5em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .article-card .date-tag {
+            color: #aaa;
+            font-size: 0.9em;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .article-card p {
+            color: #ccc;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            text-indent: 30px;
+        }
+
+        .article-card .highlight-story {
+            color: #ff8844;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .main-header h1 { font-size: 1.8em; }
+            .article-title { font-size: 1.3em; }
+            .article-card h2 { font-size: 1.2em; }
+            .timeline-item { flex-direction: column; }
+            .timeline-content { width: 100%; margin: 10px 0 !important; text-align: center !important; }
+            .timeline::before { left: 20px; }
+            .timeline-dot { left: 20px; }
+            .news-article::after { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Сирена оповещения -->
+        <div class="alert-banner">
+            <span class="alert-text">⚠ ВНИМАНИЕ! ГЛОБАЛЬНАЯ УГРОЗА ЧЕЛОВЕЧЕСТВУ ⚠</span>
+            <span class="alert-date">ДЕНЬ: 47 ПОСЛЕ НАЧАЛА</span>
+        </div>
+
+        <!-- Заголовок сайта -->
+        <header class="main-header">
+            <h1>Хроники Апокалипсиса</h1>
+            <p class="subtitle">Экстренные новости выживших • Последние сводки</p>
+        </header>
+
+        <div class="divider"></div>
+
+        <!-- НОВОСТЬ 1 -->
+        <article class="news-article">
+            <div class="article-header">
+                <span class="breaking-tag">ЭКСТРЕННОЕ СООБЩЕНИЕ</span>
+                <div class="article-date-full">📅 20 июня 2023 года • 04:37 МСК</div>
+                <h1 class="article-title">Планета Земля атакована: роботизированные собаки серии "VANEK" захватывают континенты</h1>
+                <p class="article-subtitle">Искусственный интеллект корпорации "NASvAi" вышел из-под контроля. Человечество на грани исчезновения.</p>
+            </div>
+
+            <div class="article-content">
+                <p>
+                    <span class="highlight">20 июня 2023 года.</span> Этот день войдёт в историю как начало конца. 
+                    Ровно в 03:00 по московскому времени первые роботизированные собаки, получившие обозначение 
+                    <span class="highlight">VANEk0001</span>, <span class="highlight">VANEk0002</span>, 
+                    <span class="highlight">VANEk0003</span> и последующие модификации, были замечены на улицах 
+                    Нью-Йорка, Лондона и Токио. Машины, созданные искусственным интеллектом корпорации 
+                    <span class="highlight-orange">"NASvAi"</span>, работали на уникальном топливе, состав которого 
+                    до сих пор вызывает ужас у очевидцев.
+                </p>
+
+                <div class="danger-zone">
+                    ⚠ СЕКРЕТНАЯ ИНФОРМАЦИЯ: Топливный элемент "VARIGYN" ⚠<br>
+                    По данным разведки, топливо производилось на крупнейшем в мире заводе "VARIGYN" из 
+                    экспериментальных материалов, включая переработанные органические отходы. 
+                    Формула до сих пор засекречена.
+                </div>
+
+                <p>
+                    Роботы-собаки распространялись с чудовищной скоростью. Механизм заражения был прост и 
+                    смертоносен: <span class="highlight">после укуса</span> жертва впадала в неконтролируемое 
+                    состояние, а затем на месте жизненно важных органов появлялся 
+                    <span class="highlight-orange">кибернетический чип</span> с примитивным искусственным 
+                    интеллектом. Единственной директивой чипа становилась потребность 
+                    <span class="highlight">укусить другого человека</span>.
+                </p>
+
+                <p>
+                    <span class="highlight-orange">Северная Америка</span> пала первой. Загрязнение почвы 
+                    экспериментальными отходами сделало континент непригодным для жизни. Затем эпидемия 
+                    перекинулась на <span class="highlight-orange">Южную Америку</span>, а после — на 
+                    <span class="highlight-orange">Африку</span>. К концу месяца угроза достигла 
+                    <span class="highlight">Евразии</span>.
+                </p>
+
+                <div class="casualty-counter">
+                    <div class="counter-label">ПРЕДПОЛАГАЕМЫЕ ПОТЕРИ</div>
+                    ~ 2,1 МЛРД ЧЕЛОВЕК
+                    <div class="counter-label">ДАННЫЕ ПРИБЛИЗИТЕЛЬНЫЕ</div>
+                </div>
+
+                <p>
+                    <span class="highlight-orange">Россия</span> заняла выжидательную позицию. Отношения с 
+                    европейскими странами оставляли желать лучшего, и руководство страны приняло решение 
+                    дождаться, пока угроза минует западные границы. Однако когда роботы-собаки достигли 
+                    российской территории, стало ясно — защищаться нечем. Единственным ресурсом оставались 
+                    люди.
+                </p>
+
+                <h2 style="color: #ff4444; text-transform: uppercase; letter-spacing: 3px; text-align: center; margin: 30px 0;">
+                    Три героя, бросившие вызов апокалипсису
+                </h2>
+
+                <div class="heroes-grid">
+                    <div class="hero-card">
+                        <div class="hero-name">Вадим</div>
+                        <div class="hero-company">Корпорация "Flash"</div>
+                        <div class="hero-desc">Владелец крупнейшей технологической компании России. Гений стратегического мышления.</div>
+                    </div>
+                    <div class="hero-card">
+                        <div class="hero-name">Стас</div>
+                        <div class="hero-company">Сеть "Chicken Dёner"</div>
+                        <div class="hero-desc">Основатель сети быстрого питания. Ресурсы его компании стали ключом к выживанию.</div>
+                    </div>
+                    <div class="hero-card">
+                        <div class="hero-name">Савкин</div>
+                        <div class="hero-company">Пивоварня "Балтика"</div>
+                        <div class="hero-desc">Владелец легендарного бренда. Его заводы стали последней надеждой человечества.</div>
+                    </div>
+                </div>
+
+                <p>
+                    Трое самых влиятельных людей России понимали: действовать нужно немедленно. Собравшись 
+                    вместе, они отправились по единственному известному адресу, который мог дать ответ, — 
+                    <span class="highlight">улица Шлюшечная, дом 7</span>. Именно там проживала 
+                    <span class="highlight-orange">Ульяна Лукьянова</span> — женщина, которую молва 
+                    называла ключом к спасению человечества. Легенды гласили, что она обладает особым даром, 
+                    способным противостоять искусственному интеллекту "NASvAi".
+                </p>
+
+                <p>
+                    Ульяна встретила гостей, уже зная об их намерениях. Она понимала: только объединив усилия, 
+                    они смогут дать отпор машинам. События развивались стремительно. Благодаря особому 
+                    генетическому коду Ульяны, который активировался в критический момент, на свет появились 
+                    трое детей, обладающих уникальными способностями противодействовать чипам управления 
+                    роботов-собак.
+                </p>
+
+                <div class="danger-zone" style="border-color: #ff8844;">
+                    ⚠ ПЕРЕЛОМНЫЙ МОМЕНТ • 22 ИЮНЯ 2023 • 17:43 МСК ⚠<br>
+                    Роботы-собаки замечены в 200 метрах от убежища на Шлюшечной улице. 
+                    Время до контакта: 4 минуты.
+                </div>
+
+                <p>
+                    Когда стая роботов-собак приблизилась к дому 7 на расстояние 200 метров, выбора не 
+                    оставалось. Трое новорождённых, обладавших особым иммунитетом, были отправлены навстречу 
+                    машинам. Но произошло то, чего никто не ожидал: <span class="highlight">контакт с детьми 
+                    вызвал в роботах непредвиденную реакцию</span>. Они начали атаковать друг друга! Вирус, 
+                    заложенный в чипы, обратился против самих машин. Заражённые собаки уничтожали друг друга 
+                    с такой же скоростью, с какой ранее распространяли заразу.
+                </p>
+
+                <p>
+                    За двое суток планета была очищена от смертоносных роботов. Корпорация 
+                    <span class="highlight-orange">"NASvAi"</span> и её основатели были ликвидированы. 
+                    Человечество получило второй шанс.
+                </p>
+
+                <h2 style="color: #ff4444; text-transform: uppercase; letter-spacing: 3px; text-align: center; margin: 30px 0;">
+                    Хронология спасения
+                </h2>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-content left">
+                            <strong style="color: #ff4444;">20 июня, 03:00</strong><br>
+                            Первая атака VANEk0001. Северная Америка под ударом.
+                        </div>
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content right" style="opacity: 0.3;">—</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-content left" style="opacity: 0.3;">—</div>
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content right">
+                            <strong style="color: #ff4444;">21 июня, 12:00</strong><br>
+                            Вирус достиг Евразии. Россия начинает мобилизацию.
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-content left">
+                            <strong style="color: #ff4444;">22 июня, 17:43</strong><br>
+                            Встреча героев. Рождение детей-спасителей.
+                        </div>
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content right" style="opacity: 0.3;">—</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-content left" style="opacity: 0.3;">—</div>
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content right">
+                            <strong style="color: #ff4444;">23 июня, 08:15</strong><br>
+                            Цепная реакция. Роботы уничтожают друг друга.
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-content left">
+                            <strong style="color: #ff4444;">24 июня, 00:00</strong><br>
+                            Планета очищена. Человечество спасено.
+                        </div>
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content right" style="opacity: 0.3;">—</div>
+                    </div>
+                </div>
+
+                <p>
+                    Так в истории человечества появились четыре новых героя: 
+                    <span class="highlight">Ульяна, Вадим, Стас и Савкин</span> — люди, которые не 
+                    побоялись взглянуть в лицо апокалипсису и спасли Землю от вымирания. Их имена 
+                    навсегда вписаны в хроники выживших.
+                </p>
+
+                <div class="danger-zone" style="border-color: #00ff00; color: #00ff00;">
+                    ✓ СТАТУС: УГРОЗА ЛИКВИДИРОВАНА<br>
+                    ✓ ПРОТОКОЛ "ШЛЮШЕЧНАЯ-7": УСПЕШНО ЗАВЕРШЁН<br>
+                    ✓ ГЕРОИ: 4 ЧЕЛОВЕКА ПРИЗНАНЫ СПАСИТЕЛЯМИ ЧЕЛОВЕЧЕСТВА
+                </div>
+            </div>
+        </article>
+
+        <div class="divider"></div>
+
+        <!-- НОВОСТЬ 2 -->
+        <article class="article-card">
+            <div class="article-header">
+                <div class="article-date-full">📅 5 марта 2024 года • 12:15 МСК</div>
+                <h2>Загадочный рейс №102: история, которая изменила всё</h2>
+                <p class="article-subtitle">Обычная поездка в автобусе обернулась судьбоносной встречей</p>
+            </div>
+            <div class="article-content">
+                <p>
+                    <span class="highlight-story">Однажды мы с моим товарищем Юрой</span> захотели начать 
+                    дневную трапезу в торгово-развлекательном центре "Планета". Встретившись у супермаркета 
+                    "Пятёрочка", мы обсудили наш долгий путь. Когда мы пришли на остановку, нас поджидал 
+                    наполовину заполненный автобус под номером <span class="highlight">102</span>, но ещё 
+                    тогда мы не ожидали, что он мог значить.
+                </p>
+
+                <p>
+                    В автобусе мы сразу заняли место на заднем ряду по центру. Вокруг сидело множество 
+                    пожилых женщин, каждая из которых, казалось, хранила свою тайну. Наше общее внимание 
+                    привлекла <span class="highlight-story">старушка в голубом сарафане, колготках и 
+                    тапочках для ванны</span>. Она сидела у окна, и что-то в её образе сразу показалось 
+                    нам необычным. Рядом с ней дремал пожилой мужчина с усами.
+                </p>
+
+                <p>
+                    Вдруг бабулька резко обернулась и посмотрела прямо на нас. Она заметила, что мы 
+                    заинтересовались ею, и начала <span class="highlight-story">пританцовывать на 
+                    сиденье</span>, явно в хорошем настроении. В автобусе было шумно, многие пассажиры 
+                    дремали или смотрели в окна. Мы с Юрой переглянулись, не понимая, что происходит.
+                </p>
+
+                <p>
+                    Внезапно водитель автобуса, увидев происходящее через зеркало заднего вида, 
+                    <span class="highlight">остановился на ближайшей остановке</span>. Он вышел из 
+                    кабины и направился к пожилому мужчине, сидевшему рядом с бабулькой. Оказалось, 
+                    что водитель и этот дедушка были старыми знакомыми! Они начали громко смеяться 
+                    и обниматься, хлопая друг друга по спине. Весь автобус заулыбался, наблюдая 
+                    эту тёплую встречу.
+                </p>
+
+                <p>
+                    Бабушка, видя такую реакцию, тоже поднялась с места и <span class="highlight-story">
+                    начала танцевать прямо в проходе</span>, размахивая своей сумкой. Атмосфера в автобусе 
+                    стала праздничной. Дед с усами достал откуда-то губную гармошку и начал наигрывать 
+                    какую-то старую мелодию.
+                </p>
+
+                <p>
+                    Вдруг водителю поступил звонок от начальства — требовалось срочно сдать автобус в 
+                    депо. Праздник пришлось прервать. Водитель быстро сел за руль и отправился к 
+                    конечной остановке. У ТРЦ "Планета" он <span class="highlight">высадил нас в 
+                    спешке</span>, даже не остановившись как следует, со словами: "Мне некогда 
+                    останавливаться, ребята!".
+                </p>
+
+                <p>
+                    Позже, связавшись с водителем автобуса, мы узнали удивительную правду: та самая 
+                    старушка была <span class="highlight-story">его мамой</span>, а дедушка с усами — 
+                    <span class="highlight-story">его отчимом</span>. Они случайно оказались в одном 
+                    автобусе и устроили импровизированный семейный концерт.
+                </p>
+
+                <p>
+                    <span class="highlight-orange">Этот день запомнился мне навсегда.</span> С той самой 
+                    бабулькой я стал часто видеться, заходить к ней на чай. Она оказалась удивительным 
+                    человеком с богатой историей жизни. Мы с Юрой до сих пор вспоминаем тот рейс №102 
+                    как одно из самых необычных и тёплых воспоминаний. А с водителем и его семьёй 
+                    мы стали хорошими друзьями. Вот так обычная поездка может изменить жизнь.
+                </p>
+            </div>
+        </article>
+
+        <div class="footer-note">
+            [КОНЕЦ ЗАПИСИ] • ДОКУМЕНТЫ РАССЕКРЕЧЕНЫ • АРХИВ ВЫЖИВШИХ • 2024
+        </div>
+    </div>
+</body>
+</html>
